@@ -1,0 +1,420 @@
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #0f0f0f;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #0f0f0f;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* LOGO */
+
+.youtube-logo {
+    height: 20px;
+    width: auto;
+    cursor: pointer;
+
+}
+
+sup {
+    font-size: 10px;
+    color: #aaaaaa;
+}
+
+/* SEARCH BAR */
+
+
+header div:nth-child(2) {
+    flex: 1;
+    justify-content: center;
+    max-width: 700px;
+}
+
+#search {
+    width: 100%;
+    max-width: 560px;
+    height: 42px;
+    border: 1px solid #303030;
+    border-right: none;
+    border-radius: 22px 0 0 22px;
+    background-color: #121212;
+    color: white;
+    padding: 0 18px;
+    font-size: 15px;
+}
+
+#search:focus {
+    outline: none;
+    border-color: #3ea6ff;
+}
+
+#search-icon {
+    height: 42px;
+    width: 64px;
+    border: 1px solid #303030;
+    border-radius: 0 22px 22px 0;
+    background-color: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+#search-icon:hover {
+    background-color: #303030;
+}
+
+header div:nth-child(2) {
+    gap: 0;
+}
+
+#search {
+    border-radius: 22px 0 0 22px;
+}
+
+#search-icon {
+    height: 40px;
+    width: 60px;
+    border-radius: 0 22px 22px 0;
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-icon {
+    margin-left: 12px;
+}
+
+/* ICONS */
+
+.voice-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #181818;
+    border-radius: 50%;
+    padding: 9px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+button {
+    background-color: #272727;
+    color: white;
+
+    border: none;
+    border-radius: 20px;
+
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #3a3a3a;
+}
+
+/* PROFILE IMAGE */
+
+header img[alt="Profile Icon"] {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* SIDEBAR */
+
+aside {
+    position: fixed;
+    left: 0;
+    top: 65px;
+
+    width: 240px;
+    height: calc(100vh - 65px);
+
+    overflow-y: auto;
+
+    background-color: #0f0f0f;
+    padding: 15px;
+}
+
+aside h3 {
+    margin: 20px 0 10px;
+    font-size: 14px;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.buttons:hover {
+    background-color: #272727;
+}
+
+.buttons img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+/* MAIN CONTENT */
+
+main {
+    margin-left: 260px;
+    padding: 0 20px 20px;
+}
+
+/* CATEGORY BAR */
+
+.category-bar {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0 16px;
+    margin-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 65px;
+    z-index: 50;
+    background-color: #0f0f0f;
+}
+
+.category-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.category-btn {
+    flex-shrink: 0;
+    background-color: #272727;
+    color: #f1f1f1;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+
+.category-btn:hover {
+    background-color: #3f3f3f;
+}
+
+.category-btn.active {
+    background-color: #f1f1f1;
+    color: #0f0f0f;
+}
+
+.category-btn.active:hover {
+    background-color: #d9d9d9;
+}
+
+/* VIDEO GRID */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+/* VIDEO CARD */
+
+.video-card {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.video-card[hidden] {
+    display: none;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+}
+
+/* THUMBNAILS */
+
+.thumbnail-container {
+    position: relative;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.video-card:hover .thumbnail {
+    transform: scale(1.02);
+}
+
+/* VIDEO TIME */
+
+.video-time {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+
+    padding: 3px 6px;
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* VIDEO INFO */
+
+.video-info {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.channel-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.video-info h6 {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.video-info p {
+    font-size: 13px;
+    color: #aaaaaa;
+    margin-bottom: 2px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 20px;
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+footer p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #606060;
+    border-radius: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+
+    #search {
+        width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    aside {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 0 15px 15px;
+    }
+
+    #search {
+        width: 220px;
+    }
+
+    header {
+        padding: 10px;
+    }
+
+    .youtube-logo {
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #search {
+        width: 150px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
